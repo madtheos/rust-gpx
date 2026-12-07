@@ -2,6 +2,12 @@
 
 A cross-platform (Windows & Linux) desktop GPX track viewer and splitter written in Rust with `eframe`/`egui`.
 
+## Why
+
+I need to split GPS tracks often, because I forget to switch off the recording when I should. There are a few GPX editors out there, but the desktop apps tend to be old and hard to use, and others are web sites that felt clumsy, apart from the privacy aspects of potentially uploading your GPS tracks to some server. 
+
+That's when I realized that this is almost 2027 and that I could make one before breakfast and be done with it, so that is literally what I have done. I don't know any Rust, and I haven't reviewed the code yet. But it walks like a GPX splitter and quacks like one. YMMV. 
+
 ## Features
 
 - **Interactive Map Viewer**: Pan, cursor-centered zoom, fit-to-track, metric scale bar, and selectable basemaps (`OpenStreetMap`, `OpenTopoMap`, `Carto Positron`, `Carto Dark`, and `Offline Grid` fallback).
