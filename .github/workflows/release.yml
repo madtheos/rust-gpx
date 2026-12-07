@@ -63,7 +63,18 @@ jobs:
       - name: Install cargo-packager
         run: cargo install cargo-packager --locked
 
-      - name: Build and package
+      - name: Build and package (Linux)
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          cargo build --release
+          cargo packager --release --formats deb
+          if ! cargo packager --release --formats appimage; then
+            chmod a+rx ~/.cache/.cargo-packager/AppImage/AppRun-x86_64
+            cargo packager --release --formats appimage
+          fi
+
+      - name: Build and package (Windows)
+        if: matrix.os == 'windows-latest'
         run: |
           cargo build --release
           cargo packager --release --formats ${{ matrix.formats }}
