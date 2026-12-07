@@ -61,7 +61,11 @@ jobs:
             libfuse2
 
       - name: Install cargo-packager
-        run: cargo install cargo-packager --locked
+        shell: bash
+        run: |
+          if ! cargo packager --version >/dev/null 2>&1; then
+            cargo install cargo-packager --locked
+          fi
 
       - name: Build and package (Linux)
         if: matrix.os == 'ubuntu-22.04'
