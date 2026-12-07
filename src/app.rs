@@ -472,9 +472,11 @@ impl eframe::App for GpxApp {
             .min_size(290.0)
             .max_size(480.0)
             .show(ui, |ui| {
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    self.draw_inspector_panel(ui);
-                });
+                egui::ScrollArea::vertical()
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| {
+                        self.draw_inspector_panel(ui);
+                    });
             });
 
         // Bottom elevation profile panel
@@ -568,10 +570,11 @@ impl eframe::App for GpxApp {
 
 impl GpxApp {
     fn draw_inspector_panel(&mut self, ui: &mut egui::Ui) {
+        ui.set_max_width(ui.available_width());
         ui.add_space(4.0);
 
-        if let Some((is_err, msg)) = &self.status_banner {
-            let (bg, border, text_color) = if *is_err {
+        if let Some((is_err, msg)) = self.status_banner.clone() {
+            let (bg, border, text_color) = if is_err {
                 (
                     Color32::from_rgba_unmultiplied(127, 29, 29, 210),
                     Color32::from_rgb(239, 68, 68),
@@ -584,16 +587,30 @@ impl GpxApp {
                     Color32::from_rgb(187, 247, 208),
                 )
             };
+            let mut dismiss = false;
             egui::Frame::NONE
                 .fill(bg)
                 .stroke(Stroke::new(1.0, border))
                 .corner_radius(6.0)
                 .inner_margin(8.0)
                 .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new(msg).small().color(text_color));
+                        let header = if is_err { "⚠ Error" } else { "✓ Status" };
+                        ui.label(RichText::new(header).small().strong().color(text_color));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if ui.small_button("✕").on_hover_text("Dismiss").clicked() {
+                                dismiss = true;
+                            }
+                        });
                     });
+                    ui.add(
+                        egui::Label::new(RichText::new(&msg).small().color(text_color)).wrap(),
+                    );
                 });
+            if dismiss {
+                self.status_banner = None;
+            }
             ui.add_space(6.0);
         }
 
@@ -608,32 +625,40 @@ impl GpxApp {
             .default_open(true)
             .show(ui, |ui| {
                 if let Some(path) = &self.original_path {
-                    ui.label(RichText::new(path.display().to_string()).small().weak());
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(path.display().to_string()).small().weak(),
+                        )
+                        .wrap(),
+                    );
                 }
                 if let Some(meta) = &summary.metadata {
                     if let Some(name) = &meta.name {
-                        ui.label(format!("Title: {name}"));
+                        ui.add(egui::Label::new(format!("Title: {name}")).wrap());
                     }
                     if let Some(author) = &meta.author {
-                        ui.label(format!("Author: {author}"));
+                        ui.add(egui::Label::new(format!("Author: {author}")).wrap());
                     }
                 }
                 let other_tracks = summary.other_data.total_track_count.saturating_sub(1);
-                ui.label(
-                    RichText::new(format!(
-                        "Duplicated to both files: {} metadata, {} waypoint(s), {} route(s), {} other track(s){}",
-                        if summary.other_data.has_metadata { "Yes" } else { "No" },
-                        summary.other_data.waypoint_count,
-                        summary.other_data.route_count,
-                        other_tracks,
-                        if summary.other_data.has_top_extensions {
-                            ", top-level extensions"
-                        } else {
-                            ""
-                        }
-                    ))
-                    .small()
-                    .weak(),
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(format!(
+                            "Duplicated to both files: {} metadata, {} waypoint(s), {} route(s), {} other track(s){}",
+                            if summary.other_data.has_metadata { "Yes" } else { "No" },
+                            summary.other_data.waypoint_count,
+                            summary.other_data.route_count,
+                            other_tracks,
+                            if summary.other_data.has_top_extensions {
+                                ", top-level extensions"
+                            } else {
+                                ""
+                            }
+                        ))
+                        .small()
+                        .weak(),
+                    )
+                    .wrap(),
                 );
             });
 
@@ -865,6 +890,7 @@ fn draw_part_preview_card(
         .corner_radius(5.0)
         .inner_margin(7.0)
         .show(ui, |ui| {
+            ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
                 ui.label(RichText::new(title).strong().color(accent));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -884,10 +910,13 @@ fn draw_part_preview_card(
                 );
             }
             if let Some(path) = saved_path {
-                ui.label(
-                    RichText::new(format!("✓ Saved: {}", path.display()))
-                        .small()
-                        .color(Color32::from_rgb(74, 222, 128)),
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(format!("✓ Saved: {}", path.display()))
+                            .small()
+                            .color(Color32::from_rgb(74, 222, 128)),
+                    )
+                    .wrap(),
                 );
             }
         });
