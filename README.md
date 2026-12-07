@@ -4,9 +4,9 @@ A cross-platform (Windows & Linux) desktop GPX track viewer and splitter written
 
 ## Why
 
-I need to split GPS tracks often, because I forget to switch off the recording when I should. There are a few GPX editors out there, but the desktop apps tend to be old and hard to use, and others are web sites that felt clumsy, apart from the privacy aspects of potentially uploading your GPS tracks to some server. 
+I often need to split GPS tracks because I forget to switch off the recording when I should. There are quite a few GPX editors out there, but the desktop apps tend to be old and hard to use, and others are web sites that felt clumsy, apart from the privacy aspects of potentially uploading your GPS tracks to someone's server. 
 
-That's when I realized that this is almost 2027 and that I could make one before breakfast and be done with it, so that is literally what I have done. I don't know any Rust, and I haven't reviewed the code yet. But it walks like a GPX splitter and quacks like one. YMMV. 
+That's when I realized that this is almost 2027 and that I could make one before breakfast and be done with it, so that is literally what I did. I don't know any Rust, and I haven't reviewed the code yet. But it walks like a GPX splitter and quacks like one. YMMV. 
 
 ## Features
 
@@ -18,7 +18,11 @@ That's when I realized that this is almost 2027 and that I could make one before
   - Duplicates all other original GPX data (`<metadata>`, `<wpt>` waypoints, `<rte>` routes, other `<trk>` tracks, top-level & trackpoint `<extensions>`, attributes, and XML namespaces) into both output files.
   - Saves Part 1 and Part 2 separately via native file dialogs while refusing to overwrite the original file.
 
-## Building & Running
+## Release Builds
+
+Only the Linux Appimage files have been tested so far, but feel free to try the other builds. I may test the Windows exe later. 
+
+## Building
 
 Requires Rust (`cargo` / `rustc` 1.92+ recommended).
 
