@@ -1,0 +1,15 @@
+[package]
+name = "rust-gpx"
+version = "0.1.0"
+edition = "2024"
+description = "Cross-platform desktop GPX track viewer and splitter"
+
+[dependencies]
+eframe = "0.38"
+rfd = "0.18"
+quick-xml = "0.42"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+

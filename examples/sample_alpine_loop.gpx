@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="rust-gpx-sample" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">
+  <metadata>
+    <name>Lauterbrunnen Ridge &amp; Meadow Loop</name>
+    <desc>Sample GPX track with elevation, timestamps, waypoints, route, and extensions for testing split.</desc>
+    <author>
+      <name>Sample Hiker</name>
+    </author>
+    <time>2026-06-15T07:30:00Z</time>
+  </metadata>
+  <wpt lat="46.59350" lon="7.90820">
+    <ele>802.0</ele>
+    <name>Trailhead</name>
+    <sym>Flag, Green</sym>
+  </wpt>
+  <wpt lat="46.58210" lon="7.89350">
+    <ele>1640.0</ele>
+    <name>Panorama Saddle</name>
+    <sym>Summit</sym>
+  </wpt>
+  <rte>
+    <name>Direct Approach</name>
+    <rtept lat="46.59350" lon="7.90820"/>
+    <rtept lat="46.58210" lon="7.89350"/>
+  </rte>
+  <trk>
+    <name>Ridge Ascent &amp; Descent</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="46.59350" lon="7.90820"><ele>802.0</ele><time>2026-06-15T07:30:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>108</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="46.59240" lon="7.90650"><ele>845.0</ele><time>2026-06-15T07:34:00Z</time></trkpt>
+      <trkpt lat="46.59110" lon="7.90480"><ele>905.0</ele><time>2026-06-15T07:39:00Z</time></trkpt>
+      <trkpt lat="46.58980" lon="7.90300"><ele>975.0</ele><time>2026-06-15T07:45:00Z</time></trkpt>
+      <trkpt lat="46.58860" lon="7.90120"><ele>1060.0</ele><time>2026-06-15T07:52:00Z</time></trkpt>
+      <trkpt lat="46.58730" lon="7.89940"><ele>1155.0</ele><time>2026-06-15T08:00:00Z</time></trkpt>
+      <trkpt lat="46.58610" lon="7.89770"><ele>1260.0</ele><time>2026-06-15T08:09:00Z</time></trkpt>
+      <trkpt lat="46.58490" lon="7.89620"><ele>1375.0</ele><time>2026-06-15T08:19:00Z</time></trkpt>
+      <trkpt lat="46.58360" lon="7.89490"><ele>1500.0</ele><time>2026-06-15T08:30:00Z</time></trkpt>
+      <trkpt lat="46.58210" lon="7.89350"><ele>1640.0</ele><time>2026-06-15T08:42:00Z</time></trkpt>
+      <trkpt lat="46.58060" lon="7.89500"><ele>1615.0</ele><time>2026-06-15T08:50:00Z</time></trkpt>
+      <trkpt lat="46.57950" lon="7.89720"><ele>1540.0</ele><time>2026-06-15T08:57:00Z</time></trkpt>
+      <trkpt lat="46.57920" lon="7.89980"><ele>1450.0</ele><time>2026-06-15T09:04:00Z</time></trkpt>
+      <trkpt lat="46.57980" lon="7.90240"><ele>1345.0</ele><time>2026-06-15T09:11:00Z</time></trkpt>
+      <trkpt lat="46.58110" lon="7.90460"><ele>1230.0</ele><time>2026-06-15T09:18:00Z</time></trkpt>
+      <trkpt lat="46.58300" lon="7.90620"><ele>1110.0</ele><time>2026-06-15T09:25:00Z</time></trkpt>
+      <trkpt lat="46.58520" lon="7.90730"><ele>1005.0</ele><time>2026-06-15T09:32:00Z</time></trkpt>
+      <trkpt lat="46.58770" lon="7.90810"><ele>920.0</ele><time>2026-06-15T09:38:00Z</time></trkpt>
+      <trkpt lat="46.59050" lon="7.90840"><ele>855.0</ele><time>2026-06-15T09:44:00Z</time></trkpt>
+      <trkpt lat="46.59340" lon="7.90825"><ele>804.0</ele><time>2026-06-15T09:50:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+
