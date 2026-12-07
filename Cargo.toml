@@ -3,6 +3,7 @@ name = "rust-gpx"
 version = "0.1.0"
 edition = "2024"
 description = "Cross-platform desktop GPX track viewer and splitter"
+license = "AGPL-3.0-only"
 
 [dependencies]
 eframe = "0.38"
