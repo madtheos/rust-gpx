@@ -14,3 +14,17 @@ ureq = { version = "3", default-features = false, features = ["rustls-no-provide
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 
+[package.metadata.packager]
+product-name = "rust-gpx"
+identifier = "io.github.rust-gpx"
+category = "Utility"
+description = "Cross-platform desktop GPX track viewer and splitter"
+icons = [
+    "assets/rust-gpx-64x64.png",
+    "assets/rust-gpx-128x128.png",
+    "assets/rust-gpx-256x256.png",
+    "assets/rust-gpx-512x512.png",
+    "assets/rust-gpx-1024x1024.png",
+]
+
+
