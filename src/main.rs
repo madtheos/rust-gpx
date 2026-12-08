@@ -31,12 +31,19 @@ fn main() -> eframe::Result<()> {
 
     let initial_file = std::env::args_os().nth(1).map(PathBuf::from);
 
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title("rust-gpx — GPX Track Viewer & Splitter")
+        .with_app_id("rust-gpx")
+        .with_inner_size([1240.0, 800.0])
+        .with_min_inner_size([820.0, 540.0])
+        .with_drag_and_drop(true);
+
+    if let Some(icon) = load_app_icon() {
+        viewport = viewport.with_icon(icon);
+    }
+
     let native_options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_title("rust-gpx — GPX Track Viewer & Splitter")
-            .with_inner_size([1240.0, 800.0])
-            .with_min_inner_size([820.0, 540.0])
-            .with_drag_and_drop(true),
+        viewport,
         ..Default::default()
     };
 
@@ -45,4 +52,15 @@ fn main() -> eframe::Result<()> {
         native_options,
         Box::new(|cc| Ok(Box::new(app::GpxApp::new(cc, initial_file)))),
     )
+}
+
+fn load_app_icon() -> Option<egui::IconData> {
+    let bytes = include_bytes!("../assets/rust-gpx-128x128.png");
+    let img = image::load_from_memory(bytes).ok()?.into_rgba8();
+    let (width, height) = img.dimensions();
+    Some(egui::IconData {
+        rgba: img.into_raw(),
+        width,
+        height,
+    })
 }
