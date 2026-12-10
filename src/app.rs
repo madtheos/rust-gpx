@@ -112,7 +112,7 @@ impl GpxApp {
                 self.status_banner = Some((
                     false,
                     format!(
-                        "Loaded {} (original file is read-only and will not be modified)",
+                        "Loaded {}",
                         path.file_name()
                             .and_then(|s| s.to_str())
                             .unwrap_or("GPX file")
@@ -564,11 +564,6 @@ impl eframe::App for GpxApp {
                                 ui.heading("GPX Track Viewer & Splitter");
                                 ui.add_space(8.0);
                                 ui.label("Open a .gpx file or drag & drop one onto this window.");
-                                ui.label(
-                                    RichText::new("Select any track node to split into two separate GPX files without modifying the original.")
-                                        .small()
-                                        .weak(),
-                                );
                                 ui.add_space(14.0);
                                 if ui
                                     .add_sized([180.0, 34.0], egui::Button::new("📂 Open GPX File..."))
@@ -636,7 +631,7 @@ impl GpxApp {
         };
 
         // File & Preserved Data card
-        egui::CollapsingHeader::new(RichText::new("📁 File & Duplicated Data").strong())
+        egui::CollapsingHeader::new(RichText::new("📁 GPX File").strong())
             .default_open(true)
             .show(ui, |ui| {
                 if let Some(path) = &self.original_path {
@@ -659,7 +654,7 @@ impl GpxApp {
                 ui.add(
                     egui::Label::new(
                         RichText::new(format!(
-                            "Duplicated to both files: {} metadata, {} waypoint(s), {} route(s), {} other track(s){}",
+                            "Other data in this file: {} metadata, {} waypoint(s), {} route(s), {} other track(s){}",
                             if summary.other_data.has_metadata { "Yes" } else { "No" },
                             summary.other_data.waypoint_count,
                             summary.other_data.route_count,
