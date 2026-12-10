@@ -8,6 +8,10 @@ I often need to split GPS tracks because I forget to switch off the recording wh
 
 That's when I realized that this is almost 2027 and that I could make one before breakfast and be done with it, so that is literally what I did. I don't know any Rust, and I haven't reviewed the code yet. But it walks like a GPX splitter and quacks like one. YMMV. 
 
+## Screenshots
+
+![Main application window](docs/images/screenshot-gpx-dark.jpg)
+
 ## Features
 
 - **Interactive Map Viewer**: Pan, cursor-centered zoom, fit-to-track, metric scale bar, and selectable basemaps (`OpenStreetMap`, `OpenTopoMap`, `Carto Positron`, `Carto Dark`, and `Offline Grid` fallback).
